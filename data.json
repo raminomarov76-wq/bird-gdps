@@ -1,1 +1,59 @@
-{}
+{
+  "levels": [
+    {
+      "rank": 1,
+      "name": "Ultra easy",
+      "id": "334",
+      "creator": "Muzlix444",
+      "verifier": "Нету",
+      "img": "228.jpg",
+      "video": "",
+      "progresses": [
+        {
+          "player": "muzlix444",
+          "percent": "3%",
+          "video": ""
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Teron impossible",
+      "id": "305",
+      "creator": "Muzlix444",
+      "verifier": "Нету",
+      "img": "123.jpg",
+      "video": "",
+      "progresses": [
+        {
+          "player": "muzlix444",
+          "percent": "7%",
+          "video": ""
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Silent time",
+      "id": "275",
+      "creator": "H3raije",
+      "verifier": "Нету",
+      "img": "Silent time.jpg",
+      "video": "",
+      "progresses": [
+        {
+          "player": "muzlix444",
+          "percent": "3%",
+          "video": ""
+        },
+        {
+          "player": "cursed16",
+          "percent": "45%",
+          "video": ""
+        }
+      ]
+    }
+  ],
+  "rules": "📜 Правила подачи прогрессов BIRD GDPS:\n\n1. Запрещены любые читы, спидхаки, макросы, noclip и багоюз.\n2. На видео обязательно должны быть слышны клики (или включён Click Indicator).\n3. В конце видео должно быть видно меню завершения уровня (или экран смерти с процентом).\n4. Заявки принимаются только через бота @Impossible_bird_robot.",
+  "mods": "🛡 Модераторы Impossible List:\n\n• Muzlix444 — Главный администратор"
+}
