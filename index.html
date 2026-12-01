@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BIRD GDPS — Impossible List</title>
     <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://yandex.ru');
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t),k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://yandex.ru');
         ym(114796929,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
     </script>
     <style>
@@ -93,8 +93,9 @@
         </footer>
     </div>
     <script>
-        const DB_URL = "https://firebasedatabase.app";
-        const ADMIN_PASS = "Rtyrty166GFR";
+        const BIN_URL = "https://jsonbin.io";
+        const BIN_KEY = "$2a$10$Or1ymLcWvRSV8f2H2gm9jes5K0oY0bPv5jDI4msXQJdE499cqEPMa";
+        const ADMIN_PASS = "bird2026";
         let RULES = "📜 Правила подачи прогрессов BIRD GDPS:\n\n1. Запрещены любые читы, спидхаки, макросы, noclip и багоюз.\n2. На видео обязательно должны быть слышны клики (или включён Click Indicator).\n3. В конце видео должно быть видно меню завершения уровня (или экран смерти с процентом).\n4. Заявки принимаются только через бота @Impossible_bird_robot.";
         let LEVELS = [
             { "rank": 1, "name": "Ultra easy", "id": "334", "creator": "Muzlix444", "verifier": "Нету", "img": "228.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "3%", "video": "" }] },
@@ -106,20 +107,21 @@
         function toggleRules() { rulesOpen = !rulesOpen; document.getElementById("rules-box").classList.toggle("open", rulesOpen); document.querySelector(".btn-rules").textContent = rulesOpen ? "📜 Правила ▴" : "📜 Правила ▾"; }
         async function loadDB() {
             try {
-                const res = await fetch(DB_URL + "?t=" + Date.now(), { cache: "no-store" });
-                const data = await res.json();
-                if (data && Array.isArray(data.levels)) { LEVELS = data.levels; if (data.rules) RULES = data.rules; setSt(""); }
+                const res = await fetch(BIN_URL + "/latest?t=" + Date.now(), { headers: { "X-Master-Key": BIN_KEY }, cache: "no-store" });
+                const json = await res.json();
+                const data = json && json.record;
+                if (data && Array.isArray(data.levels) && data.levels.length) { LEVELS = data.levels; if (data.rules) RULES = data.rules; setSt(""); }
                 else { await pushDB(); }
-            } catch (e) { setSt("Ошибка загрузки (проверь интернет/VPN)", true); }
+            } catch (e) { setSt("Ошибка загрузки базы", true); }
             draw();
         }
         async function pushDB() {
-            setSt("Сохранение в Firebase...");
+            setSt("Сохранение...");
             try {
-                const res = await fetch(DB_URL + "?t=" + Date.now(), { method: "PUT", cache: "no-store", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ levels: LEVELS, rules: RULES }) });
-                if (res.ok) setSt("✔ Сохранено в Firebase!");
-                else setSt("Ошибка Firebase (" + res.status + "): нажми Publish в Rules!", true);
-            } catch (e) { setSt("Не удалось отправить в Firebase (проверь VPN/сеть)", true); }
+                const res = await fetch(BIN_URL, { method: "PUT", headers: { "Content-Type": "application/json", "X-Master-Key": BIN_KEY }, body: JSON.stringify({ levels: LEVELS, rules: RULES }) });
+                if (res.ok) setSt("✔ Сохранено для всех игроков!");
+                else setSt("Ошибка сохранения (" + res.status + ")", true);
+            } catch (e) { setSt("Ошибка сети при сохранении", true); }
         }
         function openTg(u) { window.location.href = "tg://resolve?domain=" + u; setTimeout(() => { window.open("https://t.me" + u, "_blank"); }, 900); }
         function toggleProg(idx) { openSet[idx] = !openSet[idx]; document.getElementById("pb-" + idx).classList.toggle("open", openSet[idx]); document.getElementById("pa-" + idx).textContent = openSet[idx] ? "▴" : "▾"; }
