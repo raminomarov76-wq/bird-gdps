@@ -13,20 +13,30 @@
         h1 { font-size: 2rem; font-weight: 900; background: linear-gradient(90deg, var(--c1), #a18cd1, #fbc2eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; }
         .sub { color: var(--mut); margin-top: 6px; font-size: 0.9rem; }
         .hdr-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; }
-        .btn-tg { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 12px; background: linear-gradient(90deg, #2aabee, #229ed9); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; box-shadow: 0 4px 15px rgba(42,171,238,.28); }
+        .btn-tg { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 12px; background: linear-gradient(90deg, #2aabee, #229ed9); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; }
         .btn-chat { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(0,242,254,.35); color: var(--c1); text-decoration: none; font-weight: 700; font-size: 0.88rem; }
-        .card { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid rgba(255,255,255,.08); }
+        .card { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,.08); }
         .card.top1 { border-color: rgba(255,215,0,.5); box-shadow: 0 0 18px rgba(255,215,0,.12); }
+        .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .left { display: flex; align-items: center; gap: 14px; }
         .rank { font-size: 1.45rem; font-weight: 900; min-width: 38px; text-align: center; color: var(--c1); }
         .top1 .rank { color: var(--gold); }
         .thumb { width: 112px; height: 63px; border-radius: 9px; object-fit: cover; background: #0b0c10; border: 1px solid rgba(255,255,255,.12); flex-shrink: 0; }
-        .no-thumb { width: 112px; height: 63px; border-radius: 9px; background: linear-gradient(135deg, #1b2036, #0b0c10); border: 1px dashed rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: 0.7rem; font-weight: 700; text-align: center; flex-shrink: 0; }
+        .no-thumb { width: 112px; height: 63px; border-radius: 9px; background: linear-gradient(135deg, #1b2036, #0b0c10); border: 1px dashed rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
         .meta { font-size: 0.85rem; color: var(--mut); margin-top: 4px; line-height: 1.4; }
         .bid { background: rgba(0,242,254,.15); color: var(--c1); padding: 2px 7px; border-radius: 6px; font-weight: 700; font-family: monospace; }
-        .acts { display: flex; gap: 8px; flex-shrink: 0; }
-        .btn-v { background: linear-gradient(90deg, var(--c2), var(--c1)); color: #0b0c10; text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 8px 12px; border-radius: 8px; }
-        .btn-d { background: rgba(255,75,92,.15); color: var(--red); border: 1px solid var(--red); padding: 7px 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        .acts { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
+        .btn-v { background: linear-gradient(90deg, var(--c2), var(--c1)); color: #0b0c10; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 7px 11px; border-radius: 8px; }
+        .btn-e { background: rgba(255,215,0,.15); color: var(--gold); border: 1px solid var(--gold); padding: 6px 9px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+        .btn-p { background: rgba(0,242,254,.15); color: var(--c1); border: 1px solid var(--c1); padding: 6px 9px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+        .btn-d { background: rgba(255,75,92,.15); color: var(--red); border: 1px solid var(--red); padding: 6px 9px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+        .prog-toggle { margin-top: 11px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.07); color: var(--mut); font-size: 0.84rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .prog-box { display: none; margin-top: 8px; background: rgba(11,12,16,.65); border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; }
+        .prog-box.open { display: block; }
+        .prog-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+        .prog-item:last-child { border-bottom: none; }
+        .prog-pct { color: var(--gold); font-weight: 800; margin-left: 6px; }
+        .prog-lnk { color: var(--c1); text-decoration: none; font-size: 0.8rem; font-weight: 700; margin-left: 8px; }
         footer { text-align: center; margin-top: 30px; color: var(--mut); font-size: 0.8rem; }
         .adm-btn { margin-top: 14px; color: rgba(255,255,255,.16); font-size: 0.72rem; border: none; background: none; cursor: pointer; }
         #adm { display: none; background: #1e2230; border: 1px solid var(--c1); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
@@ -36,7 +46,7 @@
         .b-add { background: var(--c1); color: #0b0c10; font-weight: 800; border: none; padding: 11px; border-radius: 8px; cursor: pointer; }
         .b-cpy { background: var(--gold); color: #0b0c10; font-weight: 800; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
         .b-out { background: none; color: var(--mut); border: 1px solid var(--mut); padding: 7px; border-radius: 8px; cursor: pointer; }
-        @media (max-width: 560px) { .card { flex-direction: column; align-items: flex-start; } .left, .acts { width: 100%; } .btn-v, .btn-d { flex: 1; text-align: center; } }
+        @media (max-width: 560px) { .row { flex-direction: column; align-items: flex-start; } .left, .acts { width: 100%; } .acts button, .acts a { flex: 1; text-align: center; } }
     </style>
 </head>
 <body>
@@ -45,21 +55,22 @@
             <h1>BIRD GDPS</h1>
             <div class="sub">Официальный Impossible List сервера</div>
             <div class="hdr-btns">
-                <a href="https://t.me" target="_blank" class="btn-tg">✈ Прислать прогресс</a>
-                <a href="https://t.me" target="_blank" class="btn-chat">💬 Чат BIRD GDPS</a>
+                <a href="tg://resolve?domain=Impossible_bird_robot" onclick="openTg('Impossible_bird_robot');return false;" class="btn-tg">✈ Прислать прогресс</a>
+                <a href="tg://resolve?domain=birdgdps" onclick="openTg('birdgdps');return false;" class="btn-chat">💬 Чат BIRD GDPS</a>
             </div>
         </header>
         <div id="adm">
-            <h3>Панель администратора</h3>
+            <h3 id="adm-title">Панель администратора</h3>
             <div class="grid">
                 <input type="number" id="r" placeholder="Место в топе (например: 4)" min="1">
                 <input type="text" id="n" placeholder="Название уровня">
                 <input type="text" id="i" placeholder="ID уровня">
                 <input type="text" id="c" placeholder="Создатель">
                 <input type="text" id="v" placeholder="Верифер">
-                <input type="text" id="m" placeholder="Превью (имя файла в GitHub или ссылка на картинку)">
-                <input type="url" id="y" placeholder="Ссылка на YouTube (необязательно)">
-                <button class="b-add" onclick="addLvl()">+ Добавить уровень</button>
+                <input type="text" id="m" placeholder="Превью (имя файла или ссылка)">
+                <input type="url" id="y" placeholder="Ссылка на YouTube">
+                <button class="b-add" id="b-save" onclick="saveLvl()">+ Добавить уровень</button>
+                <button class="b-out" id="b-cancel" style="display:none" onclick="cancelEdit()">Отменить редактирование</button>
                 <button class="b-cpy" onclick="cpyCode()">Скопировать список для GitHub</button>
                 <button class="b-out" onclick="outAdm()">Выйти из админки</button>
             </div>
@@ -73,44 +84,54 @@
     <script>
         const ADMIN_PASS = "Rtyrty166GFR$?.÷";
         let LEVELS = [
-            { "rank": 1, "name": "Ultra easy", "id": "334", "creator": "Muzlix444", "verifier": "Нету", "img": "228.jpg", "video": "" },
-            { "rank": 2, "name": "Teron impossible", "id": "305", "creator": "Muzlix444", "verifier": "Нету", "img": "123.jpg", "video": "" },
-            { "rank": 3, "name": "Silent time", "id": "275", "creator": "H3raije", "verifier": "Нету", "img": "Silent time.jpg", "video": "" }
+            { "rank": 1, "name": "Ultra easy", "id": "334", "creator": "Muzlix444", "verifier": "Нету", "img": "228.jpg", "video": "", "progresses": [] },
+            { "rank": 2, "name": "Teron impossible", "id": "305", "creator": "Muzlix444", "verifier": "Нету", "img": "123.jpg", "video": "", "progresses": [] },
+            { "rank": 3, "name": "Silent time", "id": "275", "creator": "H3raije", "verifier": "Нету", "img": "Silent time.jpg", "video": "", "progresses": [] }
         ];
-        let isAdm = localStorage.getItem("bird_adm") === "1";
+        let isAdm = localStorage.getItem("bird_adm") === "1", editIdx = -1, openSet = {};
+        function openTg(u) { window.location.href = "tg://resolve?domain=" + u; setTimeout(() => { window.open("https://t.me" + u, "_blank"); }, 900); }
+        function toggleProg(idx) { openSet[idx] = !openSet[idx]; document.getElementById("pb-" + idx).classList.toggle("open", openSet[idx]); document.getElementById("pa-" + idx).textContent = openSet[idx] ? "▴" : "▾"; }
         function draw() {
-            const box = document.getElementById("list");
-            box.innerHTML = "";
+            const box = document.getElementById("list"); box.innerHTML = "";
             LEVELS.sort((a, b) => a.rank - b.rank);
             LEVELS.forEach((l, idx) => {
-                l.rank = idx + 1;
+                l.rank = idx + 1; if (!l.progresses) l.progresses = [];
                 const im = l.img ? `<img src="${encodeURI(l.img)}" alt="${l.name}" class="thumb" onerror="this.outerHTML='<div class=\\'no-thumb\\'>НЕТ ФОТО</div>'">` : `<div class="no-thumb">BIRD GDPS</div>`;
                 const vb = l.video ? `<a href="${l.video}" target="_blank" class="btn-v">▶ Шоукейс</a>` : "";
-                const db = isAdm ? `<button class="btn-d" onclick="delLvl(${idx})">Удалить</button>` : "";
-                box.innerHTML += `<div class="card ${l.rank===1?'top1':''}"><div class="left"><div class="rank">#${l.rank}</div>${im}<div><h2>${l.name}</h2><div class="meta"><span class="bid">ID: ${l.id}</span><br>Создатель: ${l.creator} • Верифер: ${l.verifier}</div></div></div><div class="acts">${vb}${db}</div></div>`;
+                const ab = isAdm ? `<button class="btn-e" onclick="editLvl(${idx})">✎ Изменить</button><button class="btn-p" onclick="addProg(${idx})">+ Прогресс</button><button class="btn-d" onclick="delLvl(${idx})">Удалить</button>` : "";
+                const plist = l.progresses.length ? l.progresses.map((p, pi) => `<div class="prog-item"><div><b>${p.player}</b><span class="prog-pct">${p.percent}</span>${p.video ? `<a href="${p.video}" target="_blank" class="prog-lnk">▶ Видео</a>` : ""}</div>${isAdm ? `<button class="btn-d" style="padding:2px 7px" onclick="delProg(${idx},${pi})">✕</button>` : ""}</div>`).join("") : `<div style="color:var(--mut);padding:4px 0">Пока нет прогрессов</div>`;
+                const isOpen = !!openSet[idx];
+                box.innerHTML += `<div class="card ${l.rank===1?'top1':''}"><div class="row"><div class="left"><div class="rank">#${l.rank}</div>${im}<div><h2>${l.name}</h2><div class="meta"><span class="bid">ID: ${l.id}</span><br>Создатель: ${l.creator} • Верифер: ${l.verifier}</div></div></div><div class="acts">${vb}${ab}</div></div><div class="prog-toggle" onclick="toggleProg(${idx})"><span>🏆 Прогрессы (${l.progresses.length})</span><span id="pa-${idx}">${isOpen ? "▴" : "▾"}</span></div><div class="prog-box ${isOpen ? "open" : ""}" id="pb-${idx}">${plist}</div></div>`;
             });
             document.getElementById("stat").textContent = `BIRD GDPS • Всего уровней в топе: ${LEVELS.length}`;
             document.getElementById("adm").style.display = isAdm ? "block" : "none";
         }
-        function inAdm() {
-            const p = prompt("Пароль администратора:");
-            if (p === ADMIN_PASS) { isAdm = true; localStorage.setItem("bird_adm", "1"); draw(); }
-            else if (p !== null) alert("Неверный пароль!");
+        function inAdm() { const p = prompt("Пароль администратора:"); if (p === ADMIN_PASS) { isAdm = true; localStorage.setItem("bird_adm", "1"); draw(); } else if (p !== null) alert("Неверный пароль!"); }
+        function outAdm() { isAdm = false; localStorage.removeItem("bird_adm"); cancelEdit(); draw(); }
+        function editLvl(idx) {
+            const l = LEVELS[idx]; editIdx = idx;
+            document.getElementById("r").value = l.rank; document.getElementById("n").value = l.name; document.getElementById("i").value = l.id;
+            document.getElementById("c").value = l.creator; document.getElementById("v").value = l.verifier; document.getElementById("m").value = l.img || ""; document.getElementById("y").value = l.video || "";
+            document.getElementById("adm-title").textContent = "Редактирование уровня #" + l.rank; document.getElementById("b-save").textContent = "✔ Сохранить изменения"; document.getElementById("b-cancel").style.display = "block";
+            document.getElementById("adm").scrollIntoView({ behavior: "smooth" });
         }
-        function outAdm() { isAdm = false; localStorage.removeItem("bird_adm"); draw(); }
-        function addLvl() {
-            const name = document.getElementById("n").value.trim(), id = document.getElementById("i").value.trim();
-            if (!name || !id) return alert("Введи название и ID!");
-            const rk = parseInt(document.getElementById("r").value) || (LEVELS.length + 1);
-            LEVELS.splice(Math.max(0, rk - 1), 0, { rank: rk, name, id, creator: document.getElementById("c").value.trim() || "Неизвестен", verifier: document.getElementById("v").value.trim() || "Неизвестен", img: document.getElementById("m").value.trim(), video: document.getElementById("y").value.trim() });
-            document.querySelectorAll("#adm input").forEach(x => x.value = "");
-            draw();
+        function cancelEdit() { editIdx = -1; document.querySelectorAll("#adm input").forEach(x => x.value = ""); document.getElementById("adm-title").textContent = "Панель администратора"; document.getElementById("b-save").textContent = "+ Добавить уровень"; document.getElementById("b-cancel").style.display = "none"; }
+        function saveLvl() {
+            const name = document.getElementById("n").value.trim(), id = document.getElementById("i").value.trim(); if (!name || !id) return alert("Введи название и ID!");
+            const rk = parseInt(document.getElementById("r").value) || (editIdx >= 0 ? LEVELS[editIdx].rank : LEVELS.length + 1);
+            const progs = editIdx >= 0 ? (LEVELS[editIdx].progresses || []) : []; if (editIdx >= 0) LEVELS.splice(editIdx, 1);
+            LEVELS.splice(Math.max(0, rk - 1), 0, { rank: rk, name, id, creator: document.getElementById("c").value.trim() || "Неизвестен", verifier: document.getElementById("v").value.trim() || "Неизвестен", img: document.getElementById("m").value.trim(), video: document.getElementById("y").value.trim(), progresses: progs });
+            cancelEdit(); draw();
         }
-        function delLvl(idx) { if (confirm("Удалить уровень?")) { LEVELS.splice(idx, 1); draw(); } }
-        function cpyCode() {
-            const txt = "let LEVELS = " + JSON.stringify(LEVELS, null, 4) + ";";
-            navigator.clipboard.writeText(txt).then(() => alert("Скопировано! Замени блок let LEVELS = [...]; в index.html на GitHub.")).catch(() => prompt("Скопируй вручную:", txt));
+        function addProg(idx) {
+            const player = prompt("Ник игрока:"); if (!player || !player.trim()) return;
+            const percent = prompt("Процент или результат (например: 64% или 100%):", "100%"); if (!percent) return;
+            const video = prompt("Ссылка на видео с прохождением (необязательно):", "") || "";
+            LEVELS[idx].progresses.push({ player: player.trim(), percent: percent.trim(), video: video.trim() }); openSet[idx] = true; draw();
         }
+        function delProg(idx, pi) { if (confirm("Удалить этот прогресс?")) { LEVELS[idx].progresses.splice(pi, 1); draw(); } }
+        function delLvl(idx) { if (confirm("Удалить уровень?")) { LEVELS.splice(idx, 1); cancelEdit(); draw(); } }
+        function cpyCode() { const txt = "let LEVELS = " + JSON.stringify(LEVELS, null, 4) + ";"; navigator.clipboard.writeText(txt).then(() => alert("Скопировано! Замени блок let LEVELS = [...]; в index.html на GitHub.")).catch(() => prompt("Скопируй вручную:", txt)); }
         draw();
     </script>
 </body>
