@@ -18,10 +18,12 @@
         .sub { color: var(--mut); margin-top: 6px; font-size: 0.9rem; }
         .hdr-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; }
         .btn-tg { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 12px; background: linear-gradient(90deg, #2aabee, #229ed9); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; }
-        .btn-chat, .btn-rules { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(0,242,254,.35); color: var(--c1); text-decoration: none; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+        .btn-chat, .btn-rules, .btn-mods { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(0,242,254,.35); color: var(--c1); text-decoration: none; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
         .btn-rules { border-color: rgba(255,215,0,.45); color: var(--gold); }
-        #rules-box { display: none; text-align: left; margin-top: 15px; padding: 14px 16px; border-radius: 12px; background: rgba(11,12,16,.78); border: 1px solid rgba(255,215,0,.3); font-size: 0.88rem; line-height: 1.55; color: #e2e6f3; white-space: pre-line; }
-        #rules-box.open { display: block; }
+        .btn-mods { border-color: rgba(161,140,209,.45); color: #d8b4fe; }
+        .info-box { display: none; text-align: left; margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(11,12,16,.78); border: 1px solid rgba(255,215,0,.3); font-size: 0.88rem; line-height: 1.55; color: #e2e6f3; white-space: pre-line; }
+        #mods-box { border-color: rgba(161,140,209,.35); }
+        .info-box.open { display: block; }
         .card { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,.08); }
         .card.top1 { border-color: rgba(255,215,0,.5); box-shadow: 0 0 18px rgba(255,215,0,.12); }
         .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -52,6 +54,7 @@
         .grid input { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: #0b0c10; color: #fff; font-family: inherit; }
         .b-add { background: var(--c1); color: #0b0c10; font-weight: 800; border: none; padding: 11px; border-radius: 8px; cursor: pointer; }
         .b-rl { background: rgba(255,215,0,.15); color: var(--gold); font-weight: 800; border: 1px solid var(--gold); padding: 9px; border-radius: 8px; cursor: pointer; }
+        .b-md { background: rgba(161,140,209,.15); color: #d8b4fe; font-weight: 800; border: 1px solid rgba(161,140,209,.45); padding: 9px; border-radius: 8px; cursor: pointer; }
         .b-out { background: none; color: var(--mut); border: 1px solid var(--mut); padding: 7px; border-radius: 8px; cursor: pointer; }
         #sync-st { text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--c1); margin-bottom: 10px; min-height: 18px; }
         @media (max-width: 560px) { .row { flex-direction: column; align-items: flex-start; } .left, .acts { width: 100%; } .acts button, .acts a { flex: 1; text-align: center; } }
@@ -65,9 +68,11 @@
             <div class="hdr-btns">
                 <a href="tg://resolve?domain=Impossible_bird_robot" onclick="openTg('Impossible_bird_robot');return false;" class="btn-tg">✈ Прислать прогресс</a>
                 <a href="tg://resolve?domain=birdgdps" onclick="openTg('birdgdps');return false;" class="btn-chat">💬 Чат BIRD GDPS</a>
-                <button class="btn-rules" onclick="toggleRules()">📜 Правила ▾</button>
+                <button class="btn-rules" onclick="toggleBox('rules')">📜 Правила ▾</button>
+                <button class="btn-mods" onclick="toggleBox('mods')">🛡 Модераторы ▾</button>
             </div>
-            <div id="rules-box"></div>
+            <div id="rules-box" class="info-box"></div>
+            <div id="mods-box" class="info-box"></div>
         </header>
         <div id="sync-st">Загрузка списка...</div>
         <div id="adm">
@@ -83,6 +88,7 @@
                 <button class="b-add" id="b-save" onclick="saveLvl()">+ Добавить уровень</button>
                 <button class="b-out" id="b-cancel" style="display:none" onclick="cancelEdit()">Отменить редактирование</button>
                 <button class="b-rl" onclick="editRules()">✎ Изменить текст правил</button>
+                <button class="b-md" onclick="editMods()">🛡 Изменить список модераторов</button>
                 <button class="b-rl" onclick="setTok()">🔑 Ввести GitHub Token</button>
                 <button class="b-out" onclick="outAdm()">Выйти из админки</button>
             </div>
@@ -98,43 +104,49 @@
         const RAW_URL = "https://githubusercontent.com";
         const ADMIN_PASS = "Rtyrty166GFR$?.÷";
         let RULES = "📜 Правила подачи прогрессов BIRD GDPS:\n\n1. Запрещены любые читы, спидхаки, макросы, noclip и багоюз.\n2. На видео обязательно должны быть слышны клики (или включён Click Indicator).\n3. В конце видео должно быть видно меню завершения уровня (или экран смерти с процентом).\n4. Заявки принимаются только через бота @Impossible_bird_robot.";
+        let MODS = "🛡 Модераторы Impossible List:\n\n• Muzlix444 — Главный администратор\n• (добавь остальных модераторов через админку)";
         let LEVELS = [
             { "rank": 1, "name": "Ultra easy", "id": "334", "creator": "Muzlix444", "verifier": "Нету", "img": "228.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "3%", "video": "" }] },
             { "rank": 2, "name": "Teron impossible", "id": "305", "creator": "Muzlix444", "verifier": "Нету", "img": "123.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "7%", "video": "" }] },
             { "rank": 3, "name": "Silent time", "id": "275", "creator": "H3raije", "verifier": "Нету", "img": "Silent time.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "3%", "video": "" }] }
         ];
-        let isAdm = localStorage.getItem("bird_adm") === "1", editIdx = -1, openSet = {}, rulesOpen = false;
+        let isAdm = localStorage.getItem("bird_adm") === "1", editIdx = -1, openSet = {}, boxOpen = { rules: false, mods: false };
         function setSt(t, err) { const el = document.getElementById("sync-st"); el.textContent = t; el.style.color = err ? "#ff4b5c" : "#00f2fe"; }
-        function toggleRules() { rulesOpen = !rulesOpen; document.getElementById("rules-box").classList.toggle("open", rulesOpen); document.querySelector(".btn-rules").textContent = rulesOpen ? "📜 Правила ▴" : "📜 Правила ▾"; }
-        function setTok() { const t = prompt("Вставь GitHub Token (ghp_...):", localStorage.getItem("gh_tok") || ""); if (t !== null && t.trim()) { localStorage.setItem("gh_tok", t.trim()); alert("Токен сохранён в браузере!"); } }
+        function toggleBox(k) {
+            boxOpen[k] = !boxOpen[k];
+            document.getElementById(k + "-box").classList.toggle("open", boxOpen[k]);
+            document.querySelector(".btn-" + k).textContent = (k === "rules" ? "📜 Правила " : "🛡 Модераторы ") + (boxOpen[k] ? "▴" : "▾");
+        }
+        function setTok() { const t = prompt("Вставь GitHub Token (ghp_...):", localStorage.getItem("gh_tok") || ""); if (t !== null && t.trim()) { localStorage.setItem("gh_tok", t.trim()); alert("Токен сохранён!"); } }
         async function loadDB() {
             try {
                 const res = await fetch(RAW_URL + "?t=" + Date.now(), { cache: "no-store" });
-                if (res.ok) { const d = await res.json(); if (d && Array.isArray(d.levels)) { LEVELS = d.levels; if (d.rules) RULES = d.rules; } }
+                if (res.ok) { const d = await res.json(); if (d && Array.isArray(d.levels)) { LEVELS = d.levels; if (d.rules) RULES = d.rules; if (d.mods) MODS = d.mods; } }
                 setSt("");
             } catch (e) { setSt(""); }
             draw();
         }
         async function pushDB() {
             let tok = localStorage.getItem("gh_tok");
-            if (!tok) { tok = prompt("Вставь свой GitHub Token (ghp_...) один раз для сохранения:"); if (!tok || !tok.trim()) return setSt("Отменено: не введён токен", true); tok = tok.trim(); localStorage.setItem("gh_tok", tok); }
+            if (!tok) { tok = prompt("Вставь GitHub Token (ghp_...) один раз:"); if (!tok || !tok.trim()) return setSt("Отменено: не введён токен", true); tok = tok.trim(); localStorage.setItem("gh_tok", tok); }
             setSt("Сохранение в GitHub...");
             try {
                 let sha = "";
-                const g = await fetch(GH_API + "?t=" + Date.now(), { headers: { "Authorization": "token " + tok }, cache: "no-store" });
+                const g = await fetch(GH_API + "?t=" + Date.now(), { headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json" } });
                 if (g.ok) { const j = await g.json(); sha = j.sha; }
-                const txt = JSON.stringify({ levels: LEVELS, rules: RULES }, null, 2);
+                const txt = JSON.stringify({ levels: LEVELS, rules: RULES, mods: MODS }, null, 2);
                 const b64 = btoa(unescape(encodeURIComponent(txt)));
                 const body = { message: "update list", content: b64 }; if (sha) body.sha = sha;
-                const p = await fetch(GH_API, { method: "PUT", headers: { "Authorization": "token " + tok, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+                const p = await fetch(GH_API, { method: "PUT", headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "Content-Type": "application/json" }, body: JSON.stringify(body) });
                 if (p.ok) setSt("✔ Сохранено в GitHub! (обновится через ~15 сек)");
-                else setSt("Ошибка GitHub (" + p.status + "): проверь токен!", true);
-            } catch (e) { setSt("Ошибка сети при сохранении", true); }
+                else { const err = await p.text(); setSt("Ошибка GitHub (" + p.status + "): " + err.slice(0, 60), true); }
+            } catch (e) { setSt("Сбой сети: " + e.message, true); }
         }
         function openTg(u) { window.location.href = "tg://resolve?domain=" + u; setTimeout(() => { window.open("https://t.me" + u, "_blank"); }, 900); }
         function toggleProg(idx) { openSet[idx] = !openSet[idx]; document.getElementById("pb-" + idx).classList.toggle("open", openSet[idx]); document.getElementById("pa-" + idx).textContent = openSet[idx] ? "▴" : "▾"; }
         function draw() {
             document.getElementById("rules-box").textContent = RULES;
+            document.getElementById("mods-box").textContent = MODS;
             const box = document.getElementById("list"); box.innerHTML = "";
             LEVELS.sort((a, b) => a.rank - b.rank);
             LEVELS.forEach((l, idx) => {
@@ -152,8 +164,12 @@
         function inAdm() { const p = prompt("Пароль администратора:"); if (p === ADMIN_PASS) { isAdm = true; localStorage.setItem("bird_adm", "1"); draw(); } else if (p !== null) alert("Неверный пароль!"); }
         function outAdm() { isAdm = false; localStorage.removeItem("bird_adm"); cancelEdit(); draw(); }
         function editRules() {
-            const nr = prompt("Введи новый текст правил (перенос строки можно через \\n):", RULES.replace(/\n/g, "\\n"));
-            if (nr !== null && nr.trim()) { RULES = nr.replace(/\\n/g, "\n"); rulesOpen = true; document.getElementById("rules-box").classList.add("open"); draw(); pushDB(); }
+            const nr = prompt("Введи новый текст правил (перенос строки через \\n):", RULES.replace(/\n/g, "\\n"));
+            if (nr !== null && nr.trim()) { RULES = nr.replace(/\\n/g, "\n"); boxOpen.rules = true; document.getElementById("rules-box").classList.add("open"); draw(); pushDB(); }
+        }
+        function editMods() {
+            const nm = prompt("Введи список модераторов (перенос строки через \\n):", MODS.replace(/\n/g, "\\n"));
+            if (nm !== null && nm.trim()) { MODS = nm.replace(/\\n/g, "\n"); boxOpen.mods = true; document.getElementById("mods-box").classList.add("open"); draw(); pushDB(); }
         }
         function editLvl(idx) {
             const l = LEVELS[idx]; editIdx = idx;
