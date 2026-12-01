@@ -9,9 +9,12 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
         body { background: radial-gradient(circle at top, #1b2036 0%, var(--bg) 70%); color: var(--txt); min-height: 100vh; padding: 20px 15px; }
         .container { max-width: 720px; margin: 0 auto; }
-        header { text-align: center; padding: 28px 15px; margin-bottom: 22px; border-radius: 18px; background: linear-gradient(135deg, rgba(79,172,254,.15), rgba(0,242,254,.05)); border: 1px solid rgba(0,242,254,.3); }
+        header { text-align: center; padding: 26px 15px; margin-bottom: 22px; border-radius: 18px; background: linear-gradient(135deg, rgba(79,172,254,.15), rgba(0,242,254,.05)); border: 1px solid rgba(0,242,254,.3); }
         h1 { font-size: 2rem; font-weight: 900; background: linear-gradient(90deg, var(--c1), #a18cd1, #fbc2eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; }
         .sub { color: var(--mut); margin-top: 6px; font-size: 0.9rem; }
+        .hdr-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; }
+        .btn-tg { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 12px; background: linear-gradient(90deg, #2aabee, #229ed9); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; box-shadow: 0 4px 15px rgba(42,171,238,.28); }
+        .btn-chat { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(0,242,254,.35); color: var(--c1); text-decoration: none; font-weight: 700; font-size: 0.88rem; }
         .card { background: var(--card); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid rgba(255,255,255,.08); }
         .card.top1 { border-color: rgba(255,215,0,.5); box-shadow: 0 0 18px rgba(255,215,0,.12); }
         .left { display: flex; align-items: center; gap: 14px; }
@@ -33,12 +36,7 @@
         .b-add { background: var(--c1); color: #0b0c10; font-weight: 800; border: none; padding: 11px; border-radius: 8px; cursor: pointer; }
         .b-cpy { background: var(--gold); color: #0b0c10; font-weight: 800; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
         .b-out { background: none; color: var(--mut); border: 1px solid var(--mut); padding: 7px; border-radius: 8px; cursor: pointer; }
-        @media (max-width: 560px) {
-            .card { flex-direction: column; align-items: flex-start; }
-            .left { width: 100%; }
-            .acts { width: 100%; }
-            .btn-v, .btn-d { flex: 1; text-align: center; }
-        }
+        @media (max-width: 560px) { .card { flex-direction: column; align-items: flex-start; } .left, .acts { width: 100%; } .btn-v, .btn-d { flex: 1; text-align: center; } }
     </style>
 </head>
 <body>
@@ -46,11 +44,15 @@
         <header>
             <h1>BIRD GDPS</h1>
             <div class="sub">Официальный Impossible List сервера</div>
+            <div class="hdr-btns">
+                <a href="https://t.me" target="_blank" class="btn-tg">✈ Прислать прогресс</a>
+                <a href="https://t.me" target="_blank" class="btn-chat">💬 Чат BIRD GDPS</a>
+            </div>
         </header>
         <div id="adm">
             <h3>Панель администратора</h3>
             <div class="grid">
-                <input type="number" id="r" placeholder="Место в топе (например: 3)" min="1">
+                <input type="number" id="r" placeholder="Место в топе (например: 4)" min="1">
                 <input type="text" id="n" placeholder="Название уровня">
                 <input type="text" id="i" placeholder="ID уровня">
                 <input type="text" id="c" placeholder="Создатель">
@@ -69,38 +71,20 @@
         </footer>
     </div>
     <script>
-        const ADMIN_PASS = "Rtyrty166GFR";
+        const ADMIN_PASS = "Rtyrty166GFR$?.÷";
         let LEVELS = [
-            {
-                "rank": 1,
-                "name": "ultra easy",
-                "id": "334",
-                "creator": "Неизвестен",
-                "verifier": "Неизвестен",
-                "img": "",
-                "video": ""
-            },
-            {
-                "rank": 2,
-                "name": "Silent time",
-                "id": "275",
-                "creator": "H3raije",
-                "verifier": "Нету",
-                "img": "Silent time.jpg",
-                "video": ""
-            }
+            { "rank": 1, "name": "Ultra easy", "id": "334", "creator": "Muzlix444", "verifier": "Нету", "img": "228.jpg", "video": "" },
+            { "rank": 2, "name": "Teron impossible", "id": "305", "creator": "Muzlix444", "verifier": "Нету", "img": "123.jpg", "video": "" },
+            { "rank": 3, "name": "Silent time", "id": "275", "creator": "H3raije", "verifier": "Нету", "img": "Silent time.jpg", "video": "" }
         ];
         let isAdm = localStorage.getItem("bird_adm") === "1";
-
         function draw() {
             const box = document.getElementById("list");
             box.innerHTML = "";
             LEVELS.sort((a, b) => a.rank - b.rank);
             LEVELS.forEach((l, idx) => {
                 l.rank = idx + 1;
-                const im = l.img
-                    ? `<img src="${encodeURI(l.img)}" alt="${l.name}" class="thumb" onerror="this.outerHTML='<div class=\\'no-thumb\\'>НЕТ ФОТО</div>'">`
-                    : `<div class="no-thumb">BIRD GDPS</div>`;
+                const im = l.img ? `<img src="${encodeURI(l.img)}" alt="${l.name}" class="thumb" onerror="this.outerHTML='<div class=\\'no-thumb\\'>НЕТ ФОТО</div>'">` : `<div class="no-thumb">BIRD GDPS</div>`;
                 const vb = l.video ? `<a href="${l.video}" target="_blank" class="btn-v">▶ Шоукейс</a>` : "";
                 const db = isAdm ? `<button class="btn-d" onclick="delLvl(${idx})">Удалить</button>` : "";
                 box.innerHTML += `<div class="card ${l.rank===1?'top1':''}"><div class="left"><div class="rank">#${l.rank}</div>${im}<div><h2>${l.name}</h2><div class="meta"><span class="bid">ID: ${l.id}</span><br>Создатель: ${l.creator} • Верифер: ${l.verifier}</div></div></div><div class="acts">${vb}${db}</div></div>`;
@@ -118,13 +102,7 @@
             const name = document.getElementById("n").value.trim(), id = document.getElementById("i").value.trim();
             if (!name || !id) return alert("Введи название и ID!");
             const rk = parseInt(document.getElementById("r").value) || (LEVELS.length + 1);
-            LEVELS.splice(Math.max(0, rk - 1), 0, {
-                rank: rk, name, id,
-                creator: document.getElementById("c").value.trim() || "Неизвестен",
-                verifier: document.getElementById("v").value.trim() || "Неизвестен",
-                img: document.getElementById("m").value.trim(),
-                video: document.getElementById("y").value.trim()
-            });
+            LEVELS.splice(Math.max(0, rk - 1), 0, { rank: rk, name, id, creator: document.getElementById("c").value.trim() || "Неизвестен", verifier: document.getElementById("v").value.trim() || "Неизвестен", img: document.getElementById("m").value.trim(), video: document.getElementById("y").value.trim() });
             document.querySelectorAll("#adm input").forEach(x => x.value = "");
             draw();
         }
