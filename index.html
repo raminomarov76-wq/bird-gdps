@@ -53,10 +53,10 @@
         .grid { display: grid; gap: 8px; }
         .grid input { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: #0b0c10; color: #fff; font-family: inherit; }
         .b-add { background: var(--c1); color: #0b0c10; font-weight: 800; border: none; padding: 11px; border-radius: 8px; cursor: pointer; }
+        .b-cpy { background: #22c55e; color: #0b0c10; font-weight: 800; border: none; padding: 11px; border-radius: 8px; cursor: pointer; }
         .b-rl { background: rgba(255,215,0,.15); color: var(--gold); font-weight: 800; border: 1px solid var(--gold); padding: 9px; border-radius: 8px; cursor: pointer; }
         .b-md { background: rgba(161,140,209,.15); color: #d8b4fe; font-weight: 800; border: 1px solid rgba(161,140,209,.45); padding: 9px; border-radius: 8px; cursor: pointer; }
         .b-out { background: none; color: var(--mut); border: 1px solid var(--mut); padding: 7px; border-radius: 8px; cursor: pointer; }
-        #sync-st { text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--c1); margin-bottom: 10px; min-height: 18px; }
         @media (max-width: 560px) { .row { flex-direction: column; align-items: flex-start; } .left, .acts { width: 100%; } .acts button, .acts a { flex: 1; text-align: center; } }
     </style>
 </head>
@@ -74,7 +74,6 @@
             <div id="rules-box" class="info-box"></div>
             <div id="mods-box" class="info-box"></div>
         </header>
-        <div id="sync-st">Загрузка списка...</div>
         <div id="adm">
             <h3 id="adm-title">Панель администратора</h3>
             <div class="grid">
@@ -89,7 +88,7 @@
                 <button class="b-out" id="b-cancel" style="display:none" onclick="cancelEdit()">Отменить редактирование</button>
                 <button class="b-rl" onclick="editRules()">✎ Изменить текст правил</button>
                 <button class="b-md" onclick="editMods()">🛡 Изменить список модераторов</button>
-                <button class="b-rl" onclick="setTok()">🔑 Ввести GitHub Token</button>
+                <button class="b-cpy" onclick="cpyData()">📋 Скопировать данные для data.json</button>
                 <button class="b-out" onclick="outAdm()">Выйти из админки</button>
             </div>
         </div>
@@ -100,47 +99,26 @@
         </footer>
     </div>
     <script>
-        const GH_API = "https://github.com";
-        const RAW_URL = "https://githubusercontent.com";
-        const ADMIN_PASS = "Rtyrty166GFR$?.÷";
+        const ADMIN_PASS = "Rtyrty166GFR";
         let RULES = "📜 Правила подачи прогрессов BIRD GDPS:\n\n1. Запрещены любые читы, спидхаки, макросы, noclip и багоюз.\n2. На видео обязательно должны быть слышны клики (или включён Click Indicator).\n3. В конце видео должно быть видно меню завершения уровня (или экран смерти с процентом).\n4. Заявки принимаются только через бота @Impossible_bird_robot.";
-        let MODS = "🛡 Модераторы Impossible List:\n\n• Muzlix444 — Главный администратор\n• (добавь остальных модераторов через админку)";
+        let MODS = "🛡 Модераторы Impossible List:\n\n• Muzlix444 — Главный администратор";
         let LEVELS = [
             { "rank": 1, "name": "Ultra easy", "id": "334", "creator": "Muzlix444", "verifier": "Нету", "img": "228.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "3%", "video": "" }] },
             { "rank": 2, "name": "Teron impossible", "id": "305", "creator": "Muzlix444", "verifier": "Нету", "img": "123.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "7%", "video": "" }] },
             { "rank": 3, "name": "Silent time", "id": "275", "creator": "H3raije", "verifier": "Нету", "img": "Silent time.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "3%", "video": "" }] }
         ];
         let isAdm = localStorage.getItem("bird_adm") === "1", editIdx = -1, openSet = {}, boxOpen = { rules: false, mods: false };
-        function setSt(t, err) { const el = document.getElementById("sync-st"); el.textContent = t; el.style.color = err ? "#ff4b5c" : "#00f2fe"; }
         function toggleBox(k) {
             boxOpen[k] = !boxOpen[k];
             document.getElementById(k + "-box").classList.toggle("open", boxOpen[k]);
             document.querySelector(".btn-" + k).textContent = (k === "rules" ? "📜 Правила " : "🛡 Модераторы ") + (boxOpen[k] ? "▴" : "▾");
         }
-        function setTok() { const t = prompt("Вставь GitHub Token (ghp_...):", localStorage.getItem("gh_tok") || ""); if (t !== null && t.trim()) { localStorage.setItem("gh_tok", t.trim()); alert("Токен сохранён!"); } }
         async function loadDB() {
             try {
-                const res = await fetch(RAW_URL + "?t=" + Date.now(), { cache: "no-store" });
+                const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
                 if (res.ok) { const d = await res.json(); if (d && Array.isArray(d.levels)) { LEVELS = d.levels; if (d.rules) RULES = d.rules; if (d.mods) MODS = d.mods; } }
-                setSt("");
-            } catch (e) { setSt(""); }
+            } catch (e) {}
             draw();
-        }
-        async function pushDB() {
-            let tok = localStorage.getItem("gh_tok");
-            if (!tok) { tok = prompt("Вставь GitHub Token (ghp_...) один раз:"); if (!tok || !tok.trim()) return setSt("Отменено: не введён токен", true); tok = tok.trim(); localStorage.setItem("gh_tok", tok); }
-            setSt("Сохранение в GitHub...");
-            try {
-                let sha = "";
-                const g = await fetch(GH_API + "?t=" + Date.now(), { headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json" } });
-                if (g.ok) { const j = await g.json(); sha = j.sha; }
-                const txt = JSON.stringify({ levels: LEVELS, rules: RULES, mods: MODS }, null, 2);
-                const b64 = btoa(unescape(encodeURIComponent(txt)));
-                const body = { message: "update list", content: b64 }; if (sha) body.sha = sha;
-                const p = await fetch(GH_API, { method: "PUT", headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "Content-Type": "application/json" }, body: JSON.stringify(body) });
-                if (p.ok) setSt("✔ Сохранено в GitHub! (обновится через ~15 сек)");
-                else { const err = await p.text(); setSt("Ошибка GitHub (" + p.status + "): " + err.slice(0, 60), true); }
-            } catch (e) { setSt("Сбой сети: " + e.message, true); }
         }
         function openTg(u) { window.location.href = "tg://resolve?domain=" + u; setTimeout(() => { window.open("https://t.me" + u, "_blank"); }, 900); }
         function toggleProg(idx) { openSet[idx] = !openSet[idx]; document.getElementById("pb-" + idx).classList.toggle("open", openSet[idx]); document.getElementById("pa-" + idx).textContent = openSet[idx] ? "▴" : "▾"; }
@@ -165,11 +143,11 @@
         function outAdm() { isAdm = false; localStorage.removeItem("bird_adm"); cancelEdit(); draw(); }
         function editRules() {
             const nr = prompt("Введи новый текст правил (перенос строки через \\n):", RULES.replace(/\n/g, "\\n"));
-            if (nr !== null && nr.trim()) { RULES = nr.replace(/\\n/g, "\n"); boxOpen.rules = true; document.getElementById("rules-box").classList.add("open"); draw(); pushDB(); }
+            if (nr !== null && nr.trim()) { RULES = nr.replace(/\\n/g, "\n"); boxOpen.rules = true; document.getElementById("rules-box").classList.add("open"); draw(); }
         }
         function editMods() {
             const nm = prompt("Введи список модераторов (перенос строки через \\n):", MODS.replace(/\n/g, "\\n"));
-            if (nm !== null && nm.trim()) { MODS = nm.replace(/\\n/g, "\n"); boxOpen.mods = true; document.getElementById("mods-box").classList.add("open"); draw(); pushDB(); }
+            if (nm !== null && nm.trim()) { MODS = nm.replace(/\\n/g, "\n"); boxOpen.mods = true; document.getElementById("mods-box").classList.add("open"); draw(); }
         }
         function editLvl(idx) {
             const l = LEVELS[idx]; editIdx = idx;
@@ -184,16 +162,20 @@
             const rk = parseInt(document.getElementById("r").value) || (editIdx >= 0 ? LEVELS[editIdx].rank : LEVELS.length + 1);
             const progs = editIdx >= 0 ? (LEVELS[editIdx].progresses || []) : []; if (editIdx >= 0) LEVELS.splice(editIdx, 1);
             LEVELS.splice(Math.max(0, rk - 1), 0, { rank: rk, name, id, creator: document.getElementById("c").value.trim() || "Неизвестен", verifier: document.getElementById("v").value.trim() || "Неизвестен", img: document.getElementById("m").value.trim(), video: document.getElementById("y").value.trim(), progresses: progs });
-            cancelEdit(); draw(); pushDB();
+            cancelEdit(); draw();
         }
         function addProg(idx) {
             const player = prompt("Ник игрока:"); if (!player || !player.trim()) return;
             const percent = prompt("Процент или результат (например: 64% или 100%):", "100%"); if (!percent) return;
             const video = prompt("Ссылка на видео с прохождением (необязательно):", "") || "";
-            LEVELS[idx].progresses.push({ player: player.trim(), percent: percent.trim(), video: video.trim() }); openSet[idx] = true; draw(); pushDB();
+            LEVELS[idx].progresses.push({ player: player.trim(), percent: percent.trim(), video: video.trim() }); openSet[idx] = true; draw();
         }
-        function delProg(idx, pi) { if (confirm("Удалить этот прогресс?")) { LEVELS[idx].progresses.splice(pi, 1); draw(); pushDB(); } }
-        function delLvl(idx) { if (confirm("Удалить уровень?")) { LEVELS.splice(idx, 1); cancelEdit(); draw(); pushDB(); } }
+        function delProg(idx, pi) { if (confirm("Удалить этот прогресс?")) { LEVELS[idx].progresses.splice(pi, 1); draw(); } }
+        function delLvl(idx) { if (confirm("Удалить уровень?")) { LEVELS.splice(idx, 1); cancelEdit(); draw(); } }
+        function cpyData() {
+            const txt = JSON.stringify({ levels: LEVELS, rules: RULES, mods: MODS }, null, 2);
+            navigator.clipboard.writeText(txt).then(() => alert("Скопировано! Вставь этот текст в файл data.json на GitHub.")).catch(() => prompt("Скопируй вручную:", txt));
+        }
         loadDB();
     </script>
 </body>
