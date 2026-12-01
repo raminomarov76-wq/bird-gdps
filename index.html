@@ -83,6 +83,7 @@
                 <button class="b-add" id="b-save" onclick="saveLvl()">+ Добавить уровень</button>
                 <button class="b-out" id="b-cancel" style="display:none" onclick="cancelEdit()">Отменить редактирование</button>
                 <button class="b-rl" onclick="editRules()">✎ Изменить текст правил</button>
+                <button class="b-rl" onclick="setTok()">🔑 Ввести GitHub Token</button>
                 <button class="b-out" onclick="outAdm()">Выйти из админки</button>
             </div>
         </div>
@@ -93,9 +94,9 @@
         </footer>
     </div>
     <script>
-        const BIN_URL = "https://jsonbin.io";
-        const BIN_KEY = "$2a$10$Or1ymLcWvRSV8f2H2gm9jes5K0oY0bPv5jDI4msXQJdE499cqEPMa";
-        const ADMIN_PASS = "Rtyrty166GFR";
+        const GH_API = "https://github.com";
+        const RAW_URL = "https://githubusercontent.com";
+        const ADMIN_PASS = "Rtyrty166GFR$?.÷";
         let RULES = "📜 Правила подачи прогрессов BIRD GDPS:\n\n1. Запрещены любые читы, спидхаки, макросы, noclip и багоюз.\n2. На видео обязательно должны быть слышны клики (или включён Click Indicator).\n3. В конце видео должно быть видно меню завершения уровня (или экран смерти с процентом).\n4. Заявки принимаются только через бота @Impossible_bird_robot.";
         let LEVELS = [
             { "rank": 1, "name": "Ultra easy", "id": "334", "creator": "Muzlix444", "verifier": "Нету", "img": "228.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "3%", "video": "" }] },
@@ -105,22 +106,29 @@
         let isAdm = localStorage.getItem("bird_adm") === "1", editIdx = -1, openSet = {}, rulesOpen = false;
         function setSt(t, err) { const el = document.getElementById("sync-st"); el.textContent = t; el.style.color = err ? "#ff4b5c" : "#00f2fe"; }
         function toggleRules() { rulesOpen = !rulesOpen; document.getElementById("rules-box").classList.toggle("open", rulesOpen); document.querySelector(".btn-rules").textContent = rulesOpen ? "📜 Правила ▴" : "📜 Правила ▾"; }
+        function setTok() { const t = prompt("Вставь GitHub Token (ghp_...):", localStorage.getItem("gh_tok") || ""); if (t !== null && t.trim()) { localStorage.setItem("gh_tok", t.trim()); alert("Токен сохранён в браузере!"); } }
         async function loadDB() {
             try {
-                const res = await fetch(BIN_URL + "/latest?t=" + Date.now(), { headers: { "X-Master-Key": BIN_KEY }, cache: "no-store" });
-                const json = await res.json();
-                const data = json && json.record;
-                if (data && Array.isArray(data.levels) && data.levels.length) { LEVELS = data.levels; if (data.rules) RULES = data.rules; setSt(""); }
-                else { await pushDB(); }
-            } catch (e) { setSt("Ошибка загрузки базы", true); }
+                const res = await fetch(RAW_URL + "?t=" + Date.now(), { cache: "no-store" });
+                if (res.ok) { const d = await res.json(); if (d && Array.isArray(d.levels)) { LEVELS = d.levels; if (d.rules) RULES = d.rules; } }
+                setSt("");
+            } catch (e) { setSt(""); }
             draw();
         }
         async function pushDB() {
-            setSt("Сохранение...");
+            let tok = localStorage.getItem("gh_tok");
+            if (!tok) { tok = prompt("Вставь свой GitHub Token (ghp_...) один раз для сохранения:"); if (!tok || !tok.trim()) return setSt("Отменено: не введён токен", true); tok = tok.trim(); localStorage.setItem("gh_tok", tok); }
+            setSt("Сохранение в GitHub...");
             try {
-                const res = await fetch(BIN_URL, { method: "PUT", headers: { "Content-Type": "application/json", "X-Master-Key": BIN_KEY }, body: JSON.stringify({ levels: LEVELS, rules: RULES }) });
-                if (res.ok) setSt("✔ Сохранено для всех игроков!");
-                else setSt("Ошибка сохранения (" + res.status + ")", true);
+                let sha = "";
+                const g = await fetch(GH_API + "?t=" + Date.now(), { headers: { "Authorization": "token " + tok }, cache: "no-store" });
+                if (g.ok) { const j = await g.json(); sha = j.sha; }
+                const txt = JSON.stringify({ levels: LEVELS, rules: RULES }, null, 2);
+                const b64 = btoa(unescape(encodeURIComponent(txt)));
+                const body = { message: "update list", content: b64 }; if (sha) body.sha = sha;
+                const p = await fetch(GH_API, { method: "PUT", headers: { "Authorization": "token " + tok, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+                if (p.ok) setSt("✔ Сохранено в GitHub! (обновится через ~15 сек)");
+                else setSt("Ошибка GitHub (" + p.status + "): проверь токен!", true);
             } catch (e) { setSt("Ошибка сети при сохранении", true); }
         }
         function openTg(u) { window.location.href = "tg://resolve?domain=" + u; setTimeout(() => { window.open("https://t.me" + u, "_blank"); }, 900); }
