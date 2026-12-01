@@ -84,9 +84,9 @@
     <script>
         const ADMIN_PASS = "Rtyrty166GFR$?.÷";
         let LEVELS = [
-            { "rank": 1, "name": "Ultra easy", "id": "334", "creator": "Muzlix444", "verifier": "Нету", "img": "228.jpg", "video": "", "progresses": [] },
-            { "rank": 2, "name": "Teron impossible", "id": "305", "creator": "Muzlix444", "verifier": "Нету", "img": "123.jpg", "video": "", "progresses": [] },
-            { "rank": 3, "name": "Silent time", "id": "275", "creator": "H3raije", "verifier": "Нету", "img": "Silent time.jpg", "video": "", "progresses": [] }
+            { "rank": 1, "name": "Ultra easy", "id": "334", "creator": "Muzlix444", "verifier": "Нету", "img": "228.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "3%", "video": "" }] },
+            { "rank": 2, "name": "Teron impossible", "id": "305", "creator": "Muzlix444", "verifier": "Нету", "img": "123.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "7%", "video": "" }] },
+            { "rank": 3, "name": "Silent time", "id": "275", "creator": "H3raije", "verifier": "Нету", "img": "Silent time.jpg", "video": "", "progresses": [{ "player": "muzlix444", "percent": "3%", "video": "" }] }
         ];
         let isAdm = localStorage.getItem("bird_adm") === "1", editIdx = -1, openSet = {};
         function openTg(u) { window.location.href = "tg://resolve?domain=" + u; setTimeout(() => { window.open("https://t.me" + u, "_blank"); }, 900); }
